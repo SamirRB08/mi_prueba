@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia y Funcionamiento de los Sistemas Operativos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+        }
+        
+        .tech-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.2rem;
+            width: 2px;
+            height: calc(100% - 0.5rem);
+            background: #374151;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-gray-800 bg-opacity-95 backdrop-blur-sm z-50 p-4">
+        <div class="flex justify-between items-center max-w-6xl mx-auto">
+            <h1 class="text-xl font-bold text-blue-400">Sistemas Operativos</h1>
+            <div class="flex space-x-2">
+                <button onclick="prevSlide()" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">← Anterior</button>
+                <span id="slideCounter" class="px-3 py-1 bg-gray-700 rounded text-sm">1 / 12</span>
+                <button onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">Siguiente →</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-20 pb-8">
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <div class="gradient-bg min-h-screen flex items-center justify-center">
+                <div class="text-center max-w-4xl mx-auto px-6">
+                    <div class="mb-8">
+                        <svg class="w-24 h-24 mx-auto mb-6 text-green-400 tech-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+                            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-5xl font-bold mb-6 text-white">Historia y Funcionamiento de los <span class="text-green-400">Sistemas Operativos</span></h1>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-6 mb-8">
+                        <p class="text-xl mb-4">Profesor: Samir Reyes</p>
+                        <p class="text-lg text-blue-200">Grado 11° - Informática</p>
+                    </div>
+                    <div class="flex justify-center space-x-6">
+                        <div class="tech-icon">
+                            <svg class="w-12 h-12 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 3h18v18H3V3zm16 16V5H5v14h14z"/>
+                            </svg>
+                        </div>
+                        <div class="tech-icon">
+                            <svg class="w-12 h-12 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                            </svg>
+                        </div>
+                        <div class="tech-icon">
+                            <svg class="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h3l-1 1v1h12v-1l-1-1h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Historia de Windows -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-blue-400">📊 Historia de Windows</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-6 text-green-400">Evolución Cronológica</h3>
+                        <div class="space-y-4">
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-blue-300">Windows 1.0 (1985)</h4>
+                                <p class="text-gray-300 text-sm">Primera interfaz gráfica de Microsoft</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-blue-300">Windows 95 (1995)</h4>
+                                <p class="text-gray-300 text-sm">Revolución con el botón Inicio</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-blue-300">Windows XP (2001)</h4>
+                                <p class="text-gray-300 text-sm">Estabilidad y popularidad masiva</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-blue-300">Windows 7 (2009)</h4>
+                                <p class="text-gray-300 text-sm">Mejoras en rendimiento y usabilidad</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-blue-300">Windows 10 (2015)</h4>
+                                <p class="text-gray-300 text-sm">Actualizaciones continuas</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-semibold text-blue-300">Windows 11 (2021)</h4>
+                                <p class="text-gray-300 text-sm">Diseño moderno y nuevas funciones</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-6 text-green-400">💡 Actividad</h3>
+                        <div class="bg-blue-900 bg-opacity-50 rounded-lg p-4 mb-4">
+                            <h4 class="font-semibold text-yellow-400 mb-2">Línea de Tiempo de Windows</h4>
+                            <p class="text-sm text-gray-300">Crea una línea de tiempo visual que muestre la evolución de Windows desde 1985 hasta 2021.</p>
+                        </div>
+                        <div class="text-center">
+                            <svg class="w-32 h-32 mx-auto text-blue-400 tech-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Historia de Linux -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-green-400">🐧 Historia de Linux</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-400">Origen y Creador</h3>
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl font-bold">LT</span>
+                            </div>
+                            <h4 class="text-xl font-semibold text-green-300">Linus Torvalds</h4>
+                            <p class="text-gray-300">Creador de Linux (1991)</p>
+                        </div>
+                        <div class="bg-green-900 bg-opacity-50 rounded-lg p-4">
+                            <p class="text-sm text-gray-300">"Estoy haciendo un sistema operativo gratuito (solo un hobby, no será grande y profesional como GNU)"</p>
+                            <p class="text-xs text-green-400 mt-2">- Linus Torvalds, 1991</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-400">Principales Distribuciones</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-orange-900 bg-opacity-50 rounded-lg p-3 text-center">
+                                <h4 class="font-semibold text-orange-300">Ubuntu</h4>
+                                <p class="text-xs text-gray-300">Fácil de usar</p>
+                            </div>
+                            <div class="bg-red-900 bg-opacity-50 rounded-lg p-3 text-center">
+                                <h4 class="font-semibold text-red-300">Debian</h4>
+                                <p class="text-xs text-gray-300">Estable y seguro</p>
+                            </div>
+                            <div class="bg-blue-900 bg-opacity-50 rounded-lg p-3 text-center">
+                                <h4 class="font-semibold text-blue-300">Fedora</h4>
+                                <p class="text-xs text-gray-300">Innovación</p>
+                            </div>
+                            <div class="bg-purple-900 bg-opacity-50 rounded-lg p-3 text-center">
+                                <h4 class="font-semibold text-purple-300">Kali</h4>
+                                <p class="text-xs text-gray-300">Seguridad</p>
+                            </div>
+                            <div class="bg-cyan-900 bg-opacity-50 rounded-lg p-3 text-center col-span-2">
+                                <h4 class="font-semibold text-cyan-300">Arch Linux</h4>
+                                <p class="text-xs text-gray-300">Personalización avanzada</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-green-900 bg-opacity-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-yellow-400 mb-2">💡 Actividad</h4>
+                            <p class="text-sm text-gray-300">Investiga dos distribuciones de Linux y compara sus características principales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: El Núcleo o Kernel -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-blue-400">⚙️ El Núcleo o Kernel</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-green-400">¿Qué es?</h3>
+                        <div class="text-center mb-4">
+                            <svg class="w-16 h-16 mx-auto text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <p class="text-gray-300 text-sm">El <span class="text-yellow-400 font-semibold">corazón del sistema operativo</span> que gestiona los recursos del hardware y software.</p>
+                        <div class="mt-4 bg-yellow-900 bg-opacity-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-yellow-400 mb-2">💡 Actividad</h4>
+                            <p class="text-xs text-gray-300">Explica por qué el kernel es considerado el "corazón del SO".</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-green-400">Funciones</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-blue-400 rounded-full"></div>
+                                <span class="text-sm">Gestión de procesos</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                <span class="text-sm">Administración de memoria</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                <span class="text-sm">Control de dispositivos</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-purple-400 rounded-full"></div>
+                                <span class="text-sm">Sistema de archivos</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                                <span class="text-sm">Seguridad del sistema</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-green-400">Tipos</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-900 bg-opacity-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-blue-300">Monolítico</h4>
+                                <p class="text-xs text-gray-300">Todo en un solo bloque (Linux)</p>
+                            </div>
+                            <div class="bg-green-900 bg-opacity-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-green-300">Microkernel</h4>
+                                <p class="text-xs text-gray-300">Núcleo mínimo (Minix)</p>
+                            </div>
+                            <div class="bg-purple-900 bg-opacity-50 rounded-lg p-3">
+                                <h4 class="font-semibold text-purple-300">Híbrido</h4>
+                                <p class="text-xs text-gray-300">Combinación (Windows NT)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Procesos de Arranque -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-green-400">🚀 Procesos de Arranque</h2>
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="grid md:grid-cols-5 gap-4 mb-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-2xl">1</span>
+                            </div>
+                            <h3 class="font-semibold text-red-300">POST</h3>
+                            <p class="text-xs text-gray-400">Autodiagnóstico</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-2xl">2</span>
+                            </div>
+                            <h3 class="font-semibold text-orange-300">Bootloader</h3>
+                            <p class="text-xs text-gray-400">Cargador de arranque</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-2xl">3</span>
+                            </div>
+                            <h3 class="font-semibold text-yellow-300">Kernel</h3>
+                            <p class="text-xs text-gray-400">Carga del núcleo</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-2xl">4</span>
+                            </div>
+                            <h3 class="font-semibold text-green-300">Servicios</h3>
+                            <p class="text-xs text-gray-400">Inicialización</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-2xl">5</span>
+                            </div>
+                            <h3 class="font-semibold text-blue-300">GUI</h3>
+                            <p class="text-xs text-gray-400">Interfaz de usuario</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-900 bg-opacity-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-yellow-400 mb-2">💡 Actividad</h4>
+                        <p class="text-sm text-gray-300">Crea un diagrama que muestre el flujo de los procesos de arranque desde el encendido hasta la interfaz de usuario.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Funciones del Sistema Operativo -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-blue-400">🔧 Funciones del Sistema Operativo</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <svg class="w-12 h-12 mx-auto text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-blue-300">Administración de Procesos</h3>
+                        <p class="text-sm text-gray-300">Gestiona la ejecución de programas y asigna tiempo de CPU.</p>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <svg class="w-12 h-12 mx-auto text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-green-300">Gestión de Memoria</h3>
+                        <p class="text-sm text-gray-300">Controla el uso de RAM y memoria virtual.</p>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <svg class="w-12 h-12 mx-auto text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M10 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2h-8l-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-yellow-300">Sistema de Archivos</h3>
+                        <p class="text-sm text-gray-300">Organiza y gestiona el almacenamiento de datos.</p>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <svg class="w-12 h-12 mx-auto text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V5l-9-4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-purple-300">Seguridad</h3>
+                        <p class="text-sm text-gray-300">Protege el sistema y controla el acceso a recursos.</p>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <svg class="w-12 h-12 mx-auto text-red-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h3l-1 1v1h12v-1l-1-1h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-red-300">Interfaz de Usuario</h3>
+                        <p class="text-sm text-gray-300">Proporciona medios para interactuar con el sistema.</p>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <svg class="w-12 h-12 mx-auto text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-.61.08-1.21.21-1.78L9.99 16v1c0 1.1.89 2 2 2v1.93C7.06 19.43 4 16.07 4 12zm13.89 5.4c-.26-.81-1-1.4-1.89-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41C17.92 5.77 20 8.65 20 12c0 2.08-.81 3.98-2.11 5.4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-cyan-300">Comunicación</h3>
+                        <p class="text-sm text-gray-300">Facilita la comunicación entre procesos y redes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Sistemas de Archivos Windows -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-blue-400">💾 Sistemas de Archivos en Windows</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mx-auto">
+                                <span class="text-white font-bold">FAT32</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-blue-300 text-center">FAT32</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Tamaño máximo:</span>
+                                <span class="text-white">4GB por archivo</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Compatibilidad:</span>
+                                <span class="text-green-400">Excelente</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Uso común:</span>
+                                <span class="text-white">USB, SD</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-blue-900 bg-opacity-50 rounded p-2">
+                            <p class="text-xs text-gray-300">Ideal para dispositivos portátiles y compatibilidad universal.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-green-600 rounded-lg flex items-center justify-center mx-auto">
+                                <span class="text-white font-bold">NTFS</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-green-300 text-center">NTFS</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Tamaño máximo:</span>
+                                <span class="text-white">16TB por archivo</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Seguridad:</span>
+                                <span class="text-green-400">Avanzada</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Uso común:</span>
+                                <span class="text-white">Discos duros</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-green-900 bg-opacity-50 rounded p-2">
+                            <p class="text-xs text-gray-300">Sistema principal de Windows con funciones avanzadas.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-purple-600 rounded-lg flex items-center justify-center mx-auto">
+                                <span class="text-white font-bold">exFAT</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-purple-300 text-center">exFAT</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Tamaño máximo:</span>
+                                <span class="text-white">16EB por archivo</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Optimizado:</span>
+                                <span class="text-green-400">Flash</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Uso común:</span>
+                                <span class="text-white">SSD, USB 3.0</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-purple-900 bg-opacity-50 rounded p-2">
+                            <p class="text-xs text-gray-300">Evolución de FAT32 para dispositivos modernos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Sistemas de Archivos Linux -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-green-400">🐧 Sistemas de Archivos en Linux</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-2 text-blue-300">ext2</h3>
+                            <p class="text-sm text-gray-300">Sistema básico sin journaling. Rápido pero menos seguro.</p>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-2 text-green-300">ext3</h3>
+                            <p class="text-sm text-gray-300">Añade journaling para mayor seguridad de datos.</p>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-2 text-yellow-300">ext4</h3>
+                            <p class="text-sm text-gray-300">Más rápido y eficiente. Estándar actual en Linux.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-2 text-purple-300">XFS</h3>
+                            <p class="text-sm text-gray-300">Optimizado para archivos grandes y alto rendimiento.</p>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-2 text-cyan-300">Btrfs</h3>
+                            <p class="text-sm text-gray-300">Sistema moderno con snapshots y compresión.</p>
+                        </div>
+                        <div class="bg-blue-900 bg-opacity-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-yellow-400 mb-2">💡 Actividad</h4>
+                            <p class="text-sm text-gray-300">Compara las características de NTFS y ext4. ¿Cuáles son las principales diferencias?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Comparación Windows vs Linux -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-purple-400">⚖️ Comparación Windows vs. Linux</h2>
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-600">
+                                    <th class="text-left p-3 text-blue-400">Aspecto</th>
+                                    <th class="text-left p-3 text-blue-400">Windows</th>
+                                    <th class="text-left p-3 text-green-400">Linux</th>
+                                </tr>
+                            </thead>
+                            <tbody class="space-y-2">
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-semibold text-yellow-300">Licencia</td>
+                                    <td class="p-3 text-gray-300">Propietaria (Pago)</td>
+                                    <td class="p-3 text-gray-300">Código abierto (Gratuito)</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-semibold text-yellow-300">Sistemas de archivos</td>
+                                    <td class="p-3 text-gray-300">NTFS, FAT32, exFAT</td>
+                                    <td class="p-3 text-gray-300">ext4, XFS, Btrfs</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-semibold text-yellow-300">Interfaz</td>
+                                    <td class="p-3 text-gray-300">GUI principalmente</td>
+                                    <td class="p-3 text-gray-300">GUI y línea de comandos</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-semibold text-yellow-300">Seguridad</td>
+                                    <td class="p-3 text-gray-300">Vulnerable a malware</td>
+                                    <td class="p-3 text-gray-300">Más seguro por diseño</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-semibold text-yellow-300">Uso común</td>
+                                    <td class="p-3 text-gray-300">Escritorio, gaming</td>
+                                    <td class="p-3 text-gray-300">Servidores, desarrollo</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-yellow-300">Personalización</td>
+                                    <td class="p-3 text-gray-300">Limitada</td>
+                                    <td class="p-3 text-gray-300">Muy alta</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Actividades Resumen -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-yellow-400">📝 Actividades de Repaso</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-blue-900 bg-opacity-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-blue-300 mb-2">1. Línea de Tiempo</h3>
+                            <p class="text-sm text-gray-300">Crea una línea de tiempo visual de la evolución de Windows desde 1985.</p>
+                        </div>
+                        <div class="bg-green-900 bg-opacity-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-green-300 mb-2">2. Investigación Linux</h3>
+                            <p class="text-sm text-gray-300">Investiga Ubuntu y Kali Linux. Compara sus características.</p>
+                        </div>
+                        <div class="bg-yellow-900 bg-opacity-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-yellow-300 mb-2">3. El Corazón del SO</h3>
+                            <p class="text-sm text-gray-300">Explica por qué el kernel es el "corazón" del sistema operativo.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-purple-900 bg-opacity-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-purple-300 mb-2">4. Diagrama de Arranque</h3>
+                            <p class="text-sm text-gray-300">Diseña un diagrama del proceso de arranque del sistema.</p>
+                        </div>
+                        <div class="bg-red-900 bg-opacity-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-red-300 mb-2">5. NTFS vs ext4</h3>
+                            <p class="text-sm text-gray-300">Compara las características de estos sistemas de archivos.</p>
+                        </div>
+                        <div class="bg-cyan-900 bg-opacity-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-cyan-300 mb-2">6. Reflexión Final</h3>
+                            <p class="text-sm text-gray-300">¿Qué sistema operativo prefieres y por qué?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Conclusión -->
+        <div class="slide">
+            <div class="gradient-bg min-h-screen flex items-center justify-center">
+                <div class="text-center max-w-4xl mx-auto px-6">
+                    <div class="mb-8">
+                        <svg class="w-24 h-24 mx-auto mb-6 text-green-400 tech-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-5xl font-bold mb-6 text-white">Conclusión</h1>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-8 mb-8">
+                        <h2 class="text-2xl font-semibold mb-4 text-green-400">Importancia del Conocimiento</h2>
+                        <div class="space-y-4 text-lg text-gray-200">
+                            <p>• Comprender la <span class="text-blue-400 font-semibold">historia</span> nos ayuda a valorar la evolución tecnológica</p>
+                            <p>• Conocer el <span class="text-green-400 font-semibold">funcionamiento</span> interno mejora nuestras habilidades técnicas</p>
+                            <p>• Los sistemas operativos son la <span class="text-yellow-400 font-semibold">base</span> de toda la informática moderna</p>
+                            <p>• Este conocimiento es <span class="text-purple-400 font-semibold">fundamental</span> para cualquier profesional en tecnología</p>
+                        </div>
+                    </div>
+                    <div class="text-xl text-blue-200">
+                        <p>¡Gracias por su atención!</p>
+                        <p class="text-sm mt-2">Continúa explorando el fascinante mundo de los sistemas operativos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Recursos Adicionales -->
+        <div class="slide">
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <h2 class="text-4xl font-bold mb-8 text-center text-blue-400">📚 Recursos Adicionales</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-6 text-green-400">Para Profundizar</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-900 bg-opacity-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-blue-300 mb-2">Documentación Oficial</h4>
+                                <p class="text-sm text-gray-300">• Microsoft Docs (Windows)</p>
+                                <p class="text-sm text-gray-300">• Linux Documentation Project</p>
+                            </div>
+                            <div class="bg-green-900 bg-opacity-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-green-300 mb-2">Libros Recomendados</h4>
+                                <p class="text-sm text-gray-300">• "Operating System Concepts" - Silberschatz</p>
+                                <p class="text-sm text-gray-300">• "Modern Operating Systems" - Tanenbaum</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-6 text-green-400">Práctica</h3>
+                        <div class="space-y-4">
+                            <div class="bg-purple-900 bg-opacity-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-purple-300 mb-2">Máquinas Virtuales</h4>
+                                <p class="text-sm text-gray-300">• VirtualBox (gratuito)</p>
+                                <p class="text-sm text-gray-300">• VMware Workstation</p>
+                            </div>
+                            <div class="bg-yellow-900 bg-opacity-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-yellow-300 mb-2">Distribuciones para Principiantes</h4>
+                                <p class="text-sm text-gray-300">• Ubuntu Desktop</p>
+                                <p class="text-sm text-gray-300">• Linux Mint</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <div class="bg-gradient-to-r from-blue-600 to-green-600 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">¡Sigue Aprendiendo!</h3>
+                        <p class="text-blue-100">La tecnología evoluciona constantemente. Mantente actualizado y sigue explorando.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        document.getElementById('slideCounter').textContent = `1 / ${totalSlides}`;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971b1d40452931d7',t:'MTc1NTYyMTg1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
